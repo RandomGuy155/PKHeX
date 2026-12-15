@@ -83,6 +83,7 @@ internal sealed class MiscFatefulEncounterVerifier : Verifier
         switch (g)
         {
             case PCD pcd when !pcd.CanBeReceivedByVersion(pk.Version) && pcd.Gift.PK.Version == 0:
+            case PGF pgf when !pgf.CanBeReceivedByVersion(pk.Version) && (!pgf.IsEgg || pk.IsEgg || pk.EggLocation is not (Locations.LinkTrade5 or Locations.LinkTrade5NPC)):
             case WC6 wc6 when !wc6.CanBeReceivedByVersion(pk.Version) && !pk.WasTradedEgg:
             case WC7 wc7 when !wc7.CanBeReceivedByVersion(pk.Version) && !pk.WasTradedEgg:
             case WC8 wc8 when !wc8.CanBeReceivedByVersion(pk.Version):
@@ -90,7 +91,7 @@ internal sealed class MiscFatefulEncounterVerifier : Verifier
             case WA8 wa8 when !wa8.CanBeReceivedByVersion(pk.Version, pk):
                 data.AddLine(GetInvalid(GameOrigin, EncGiftVersionNotDistributed));
                 return;
-            case PGF pgf when pgf.RestrictLanguage != 0 && pk.Language != pgf.RestrictLanguage:
+            case PGF pgf when pgf.Language == 0 && pgf.RestrictLanguage != 0 && pk.Language != pgf.RestrictLanguage:
                 data.AddLine(GetInvalid(CheckIdentifier.Language, EncGiftLanguageNotDistributed_0, pgf.RestrictLanguage));
                 return;
             case WC6 wc6 when wc6.RestrictLanguage != 0 && pk.Language != wc6.RestrictLanguage:

@@ -10,7 +10,11 @@ public sealed class PGF(Memory<byte> raw) : DataMysteryGift(raw), IRibbonSetEven
     IContestStats, INature, IMetLevel, IRestrictVersion
 {
     public PGF() : this(new byte[Size]) { }
-    public override PGF Clone() => new(Data.ToArray());
+    public override PGF Clone() => new(Data.ToArray())
+    {
+        RestrictVersion = RestrictVersion,
+        RestrictLanguage = RestrictLanguage,
+    };
 
     public byte RestrictLanguage { get; set; } // None
     public byte RestrictVersion { get; set; } // Permit All
@@ -225,7 +229,7 @@ public sealed class PGF(Memory<byte> raw) : DataMysteryGift(raw), IRibbonSetEven
             Move3 = Move3,
             Move4 = Move4,
             MetLocation = Location,
-            MetDate = Date,
+            MetDate = IsEgg ? null : Date,
             EggLocation = EggLocation,
             ContestCool = ContestCool,
             ContestBeauty = ContestBeauty,
@@ -304,7 +308,7 @@ public sealed class PGF(Memory<byte> raw) : DataMysteryGift(raw), IRibbonSetEven
             return (GameVersion)OriginGame;
 
         // Try to match trainer
-        var restrict = RestrictVersion == 0 ? 3 : RestrictVersion;
+        var restrict = RestrictVersion == 0 ? 0xF : RestrictVersion;
         var input = (uint)(tr.Version - GameVersion.W);
         if (input <= 3)
         {
@@ -463,9 +467,16 @@ public sealed class PGF(Memory<byte> raw) : DataMysteryGift(raw), IRibbonSetEven
 
     protected override bool IsMatchPartial(PKM pk)
     {
-        if (RestrictLanguage != 0 && RestrictLanguage != pk.Language)
+        if (Language == 0 && RestrictLanguage != 0 && RestrictLanguage != pk.Language)
             return true;
-        return !CanBeReceivedByVersion(pk.Version);
+        if (!CanBeReceivedByVersion(pk.Version))
+        {
+            if (!IsEgg || pk.IsEgg)
+                return true;
+            if (pk.EggLocation is not (Locations.LinkTrade5 or Locations.LinkTrade5NPC))
+                return true;
+        }
+        return false;
     }
 
     public bool CanBeReceivedByVersion(GameVersion version)
