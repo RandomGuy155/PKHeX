@@ -12,6 +12,7 @@ public partial class SAV_Trainer7GG : Form
     private readonly SaveFile Origin;
     private readonly SAV7b SAV;
     private readonly GoParkStorage Park;
+    private readonly CheckBox[] cba;
 
     public SAV_Trainer7GG(SAV7b sav)
     {
@@ -19,6 +20,7 @@ public partial class SAV_Trainer7GG : Form
         WinFormsUtil.TranslateInterface(this, Main.CurrentLanguage);
         SAV = (SAV7b)(Origin = sav).Clone();
         Park = SAV.Park;
+        cba = [CHK_Badge1, CHK_Badge2, CHK_Badge3, CHK_Badge4, CHK_Badge5, CHK_Badge6, CHK_Badge7, CHK_Badge8];
         UpdateGoSummary(0);
 
         if (!Main.Unicode)
@@ -97,6 +99,10 @@ public partial class SAV_Trainer7GG : Form
             CAL_LastSavedDate.Value = CAL_LastSavedTime.Value = d;
         else
             CAL_LastSavedDate.Enabled = CAL_LastSavedTime.Enabled = false;
+
+        int badgeval = SAV.Badges;
+        for (int i = 0; i < cba.Length; i++)
+            cba[i].Checked = (badgeval & (1 << i)) != 0;
     }
 
     private void Save()
@@ -142,6 +148,11 @@ public partial class SAV_Trainer7GG : Form
         SAV.PlayerGeoLocation.AdventureBegin.Timestamp = CAL_AdventureBeginDate.Value.Date.AddSeconds(CAL_AdventureBeginTime.Value.TimeOfDay.TotalSeconds);
         if (CAL_LastSavedDate.Enabled)
             SAV.Played.LastSavedDate = CAL_LastSavedDate.Value.Date.AddSeconds(CAL_LastSavedTime.Value.TimeOfDay.TotalSeconds);
+
+        int badgeval = 0;
+        for (int i = 0; i < cba.Length; i++)
+            badgeval |= (cba[i].Checked ? 1 : 0) << i;
+        SAV.Badges = badgeval;
     }
 
     private void ClickString(object sender, MouseEventArgs e)

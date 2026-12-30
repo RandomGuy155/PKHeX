@@ -66,6 +66,15 @@ namespace PKHeX.WinForms
             trainerID1 = new Controls.TrainerID();
             GB_Adventure = new System.Windows.Forms.GroupBox();
             Tab_BadgeMap = new System.Windows.Forms.TabPage();
+            GB_Badges = new System.Windows.Forms.GroupBox();
+            CHK_Badge1 = new System.Windows.Forms.CheckBox();
+            CHK_Badge2 = new System.Windows.Forms.CheckBox();
+            CHK_Badge3 = new System.Windows.Forms.CheckBox();
+            CHK_Badge4 = new System.Windows.Forms.CheckBox();
+            CHK_Badge5 = new System.Windows.Forms.CheckBox();
+            CHK_Badge6 = new System.Windows.Forms.CheckBox();
+            CHK_Badge7 = new System.Windows.Forms.CheckBox();
+            CHK_Badge8 = new System.Windows.Forms.CheckBox();
             GB_Map = new System.Windows.Forms.GroupBox();
             NUD_SZ = new System.Windows.Forms.NumericUpDown();
             NUD_SY = new System.Windows.Forms.NumericUpDown();
@@ -104,6 +113,7 @@ namespace PKHeX.WinForms
             Tab_Overview.SuspendLayout();
             GB_Adventure.SuspendLayout();
             Tab_BadgeMap.SuspendLayout();
+            GB_Badges.SuspendLayout();
             GB_Map.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)NUD_SZ).BeginInit();
             ((System.ComponentModel.ISupportInitialize)NUD_SY).BeginInit();
@@ -481,13 +491,113 @@ namespace PKHeX.WinForms
             // 
             // Tab_BadgeMap
             // 
+            Tab_BadgeMap.Controls.Add(GB_Badges);
             Tab_BadgeMap.Controls.Add(GB_Map);
             Tab_BadgeMap.Location = new System.Drawing.Point(4, 24);
             Tab_BadgeMap.Name = "Tab_BadgeMap";
             Tab_BadgeMap.Size = new System.Drawing.Size(452, 337);
             Tab_BadgeMap.TabIndex = 5;
-            Tab_BadgeMap.Text = "Map";
+            Tab_BadgeMap.Text = "Badges/Map";
             Tab_BadgeMap.UseVisualStyleBackColor = true;
+            // 
+            // GB_Badges
+            // 
+            GB_Badges.Controls.Add(CHK_Badge8);
+            GB_Badges.Controls.Add(CHK_Badge7);
+            GB_Badges.Controls.Add(CHK_Badge6);
+            GB_Badges.Controls.Add(CHK_Badge5);
+            GB_Badges.Controls.Add(CHK_Badge4);
+            GB_Badges.Controls.Add(CHK_Badge3);
+            GB_Badges.Controls.Add(CHK_Badge2);
+            GB_Badges.Controls.Add(CHK_Badge1);
+            GB_Badges.Location = new System.Drawing.Point(252, 7);
+            GB_Badges.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            GB_Badges.Name = "GB_Badges";
+            GB_Badges.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            GB_Badges.Size = new System.Drawing.Size(188, 140);
+            GB_Badges.TabIndex = 60;
+            GB_Badges.TabStop = false;
+            GB_Badges.Text = "Badges";
+            // 
+            // CHK_Badge1
+            // 
+            CHK_Badge1.AutoSize = true;
+            CHK_Badge1.Location = new System.Drawing.Point(16, 24);
+            CHK_Badge1.Name = "CHK_Badge1";
+            CHK_Badge1.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge1.TabIndex = 0;
+            CHK_Badge1.Text = "1";
+            CHK_Badge1.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge2
+            // 
+            CHK_Badge2.AutoSize = true;
+            CHK_Badge2.Location = new System.Drawing.Point(16, 50);
+            CHK_Badge2.Name = "CHK_Badge2";
+            CHK_Badge2.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge2.TabIndex = 1;
+            CHK_Badge2.Text = "2";
+            CHK_Badge2.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge3
+            // 
+            CHK_Badge3.AutoSize = true;
+            CHK_Badge3.Location = new System.Drawing.Point(16, 76);
+            CHK_Badge3.Name = "CHK_Badge3";
+            CHK_Badge3.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge3.TabIndex = 2;
+            CHK_Badge3.Text = "3";
+            CHK_Badge3.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge4
+            // 
+            CHK_Badge4.AutoSize = true;
+            CHK_Badge4.Location = new System.Drawing.Point(16, 102);
+            CHK_Badge4.Name = "CHK_Badge4";
+            CHK_Badge4.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge4.TabIndex = 3;
+            CHK_Badge4.Text = "4";
+            CHK_Badge4.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge5
+            // 
+            CHK_Badge5.AutoSize = true;
+            CHK_Badge5.Location = new System.Drawing.Point(96, 24);
+            CHK_Badge5.Name = "CHK_Badge5";
+            CHK_Badge5.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge5.TabIndex = 4;
+            CHK_Badge5.Text = "5";
+            CHK_Badge5.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge6
+            // 
+            CHK_Badge6.AutoSize = true;
+            CHK_Badge6.Location = new System.Drawing.Point(96, 50);
+            CHK_Badge6.Name = "CHK_Badge6";
+            CHK_Badge6.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge6.TabIndex = 5;
+            CHK_Badge6.Text = "6";
+            CHK_Badge6.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge7
+            // 
+            CHK_Badge7.AutoSize = true;
+            CHK_Badge7.Location = new System.Drawing.Point(96, 76);
+            CHK_Badge7.Name = "CHK_Badge7";
+            CHK_Badge7.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge7.TabIndex = 6;
+            CHK_Badge7.Text = "7";
+            CHK_Badge7.UseVisualStyleBackColor = true;
+            // 
+            // CHK_Badge8
+            // 
+            CHK_Badge8.AutoSize = true;
+            CHK_Badge8.Location = new System.Drawing.Point(96, 102);
+            CHK_Badge8.Name = "CHK_Badge8";
+            CHK_Badge8.Size = new System.Drawing.Size(32, 19);
+            CHK_Badge8.TabIndex = 7;
+            CHK_Badge8.Text = "8";
+            CHK_Badge8.UseVisualStyleBackColor = true;
             // 
             // GB_Map
             // 
@@ -924,6 +1034,8 @@ namespace PKHeX.WinForms
             GB_Adventure.ResumeLayout(false);
             GB_Adventure.PerformLayout();
             Tab_BadgeMap.ResumeLayout(false);
+            GB_Badges.ResumeLayout(false);
+            GB_Badges.PerformLayout();
             GB_Map.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)NUD_SZ).EndInit();
             ((System.ComponentModel.ISupportInitialize)NUD_SY).EndInit();
@@ -987,6 +1099,15 @@ namespace PKHeX.WinForms
         private System.Windows.Forms.Button B_AllTrainerTitles;
         private System.Windows.Forms.Button B_AllFashionItems;
         private System.Windows.Forms.TabPage Tab_BadgeMap;
+        private System.Windows.Forms.GroupBox GB_Badges;
+        private System.Windows.Forms.CheckBox CHK_Badge1;
+        private System.Windows.Forms.CheckBox CHK_Badge2;
+        private System.Windows.Forms.CheckBox CHK_Badge3;
+        private System.Windows.Forms.CheckBox CHK_Badge4;
+        private System.Windows.Forms.CheckBox CHK_Badge5;
+        private System.Windows.Forms.CheckBox CHK_Badge6;
+        private System.Windows.Forms.CheckBox CHK_Badge7;
+        private System.Windows.Forms.CheckBox CHK_Badge8;
         private System.Windows.Forms.GroupBox GB_Map;
         private System.Windows.Forms.NumericUpDown NUD_SZ;
         private System.Windows.Forms.NumericUpDown NUD_SY;

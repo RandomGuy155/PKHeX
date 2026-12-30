@@ -190,4 +190,38 @@ public sealed class EventWork7b(SAV7b sav, Memory<byte> raw) : SaveBlock<SAV7b>(
         for (int i = 0; i < MaxTitleFlag; i++)
             SetTitleFlag(i);
     }
+
+    private const int SystemFlagBadgeStart = 12; // s0012..s0019 (FSYS_GYM_CLEAR_ROCK..GROUND)
+    public const int BadgeCount = 8;
+
+    public bool GetBadge(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual<uint>((uint)index, BadgeCount, nameof(index));
+        return GetFlag(EventVarType.System, SystemFlagBadgeStart + index);
+    }
+
+    public void SetBadge(int index, bool value)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual<uint>((uint)index, BadgeCount, nameof(index));
+        SetFlag(EventVarType.System, SystemFlagBadgeStart + index, value);
+    }
+
+    public int Badges
+    {
+        get
+        {
+            int result = 0;
+            for (int i = 0; i < BadgeCount; i++)
+            {
+                if (GetBadge(i))
+                    result |= 1 << i;
+            }
+            return result;
+        }
+        set
+        {
+            for (int i = 0; i < BadgeCount; i++)
+                SetBadge(i, (value & (1 << i)) != 0);
+        }
+    }
 }
